@@ -20,8 +20,27 @@ const { title, description, headerOverlay = false } = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#153d35" />
+		<meta name="theme-color" content="#284638" />
 		<title>{title}</title>
+		<script is:inline>
+			(() => {
+				let theme = 'light';
+				try {
+					const savedTheme = localStorage.getItem('siquijor-theme');
+					if (savedTheme === 'light' || savedTheme === 'dark') {
+						theme = savedTheme;
+					} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+						theme = 'dark';
+					}
+				} catch (error) {
+					console.warn('Theme preference storage is unavailable; using system preference.', error);
+					if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+						theme = 'dark';
+					}
+				}
+				document.documentElement.classList.toggle('dark', theme === 'dark');
+			})();
+		</script>
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>

@@ -1,0 +1,78 @@
+---
+import LandmarkCard from '../components/LandmarkCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { landmarks } from '../data/siquijor.js';
+---
+
+<BaseLayout
+	title="Landmarks & Heritage — Siquijor Island Guide"
+	description="Explore Siquijor's historic churches, waterfalls, beaches, and folklore landmarks."
+>
+	<main id="main">
+		<PageHeader
+			eyebrow="Heritage, nature & island paths"
+			title="Places worth slowing down for."
+			description="From coral-stone churches to clear-water falls and quiet beaches, discover six places that tell different parts of Siquijor’s story."
+			image={landmarks[0].image}
+			imageCredit={landmarks[0].imageCredit}
+			imageSource={landmarks[0].imageSource}
+		/>
+		<Section
+			id="landmark-catalog"
+			eyebrow="Explore the island"
+			title="Six stops, many stories."
+			intro="Use these places as a starting point, and allow time for local travel conditions and the communities around each site."
+			tone="soft"
+		>
+			<div class="landmark-grid">
+				{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			</div>
+		</Section>
+		<Section
+			id="landmark-next"
+			eyebrow="Keep exploring"
+			title="Make room for the living culture, too."
+			intro="Siquijor’s community celebrations bring together food, faith, music, and local stories. Check dates before planning around a festival."
+		>
+			<a class="next-link" href="/festivals">
+				Explore festivals <span aria-hidden="true">↗</span>
+			</a>
+		</Section>
+	</main>
+</BaseLayout>
+
+<style>
+	.landmark-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.2rem;
+	}
+
+	.next-link {
+		display: inline-flex;
+		gap: 1rem;
+		align-items: center;
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--moss);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.next-link span {
+		color: var(--emerald);
+	}
+
+	@media (max-width: 850px) {
+		.landmark-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 560px) {
+		.landmark-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

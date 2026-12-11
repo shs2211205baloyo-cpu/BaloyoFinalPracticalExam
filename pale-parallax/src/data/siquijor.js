@@ -52,3 +52,118 @@ export const featuredHighlights = [
 			'https://commons.wikimedia.org/wiki/File:Enchanted_Balete_Tree_in_Lazi.JPG',
 	},
 ];
+
+export const landmarks = [
+	...featuredHighlights,
+	{
+		number: '04',
+		category: 'Coastal escape',
+		name: 'Salagdoong Beach',
+		location: 'Maria',
+		description:
+			'Explore a rocky shoreline and clear water on the eastern side of the island.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/7/72/Salagdoong_Beach%2C_Siquijor.jpg',
+		imageAlt: 'The shoreline at Salagdoong Beach',
+		imageCredit: 'FroyAgta · CC BY-SA 4.0',
+		imageSource:
+			'https://commons.wikimedia.org/wiki/File:Salagdoong_Beach,_Siquijor.jpg',
+	},
+	{
+		number: '05',
+		category: 'Island beach',
+		name: 'Paliton Beach',
+		location: 'San Juan',
+		description:
+			'Find a palm-fringed stretch of pale sand and enjoy the island’s western coastline.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/a/a6/Paliton_Beach%2C_Siquijor%2C_Philippines.JPG',
+		imageAlt: 'Palm trees along the white-sand shore of Paliton Beach',
+		imageCredit: 'Checawey · CC BY-SA 3.0',
+		imageSource:
+			'https://commons.wikimedia.org/wiki/File:Paliton_Beach,_Siquijor,_Philippines.JPG',
+	},
+	{
+		number: '06',
+		category: 'Spanish-era heritage',
+		name: 'Saint Francis of Assisi Church',
+		location: 'Siquijor',
+		description:
+			'Visit the parish church near the main town port, dedicated to the island’s patron saint.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/8/85/Siquijor_Church.jpg',
+		imageAlt: 'Facade of Saint Francis of Assisi Church in Siquijor town',
+		imageCredit: 'SieNash · CC BY-SA 3.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Siquijor_Church.jpg',
+	},
+];
+
+export const festivals = [
+	{
+		number: '01',
+		name: 'Canoan Festival',
+		municipality: 'Larena',
+		when: 'May 1; town fiesta follows May 2–3',
+		description:
+			'A culinary celebration of Larena’s local food and agricultural roots, followed by the town fiesta honoring Saint Vincent Ferrer.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/7/7f/Filipino_style.jpg',
+		imageAlt: 'A spread of Filipino-style dishes representing Canoan Festival’s food theme',
+		imageCredit: 'Goytex · CC BY-SA 4.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Filipino_style.jpg',
+	},
+	{
+		number: '02',
+		name: 'Saging Festival',
+		municipality: 'Lazi',
+		when: 'Around May 15',
+		description:
+			'A town celebration that highlights the many ways bananas are used in local food and everyday life.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/5/5d/2014jfBanana_plantations_Philippinesfvf_09.JPG',
+		imageAlt: 'Banana plants and an unripe bunch representing the Saging Festival’s banana theme',
+		imageCredit: 'Judgefloro · CC BY-SA 4.0',
+		imageSource:
+			'https://commons.wikimedia.org/wiki/File:2014jfBanana_plantations_Philippinesfvf_09.JPG',
+	},
+	{
+		number: '03',
+		name: 'Lubi Festival',
+		municipality: 'Maria',
+		when: 'Third week of May',
+		description:
+			'A lively celebration of coconut, its many uses, and the role it plays in the community.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/a/aa/Coconut_tree_at_Baao.jpg',
+		imageAlt: 'A coconut tree representing the Lubi Festival’s coconut theme',
+		imageCredit: 'Zyrahila · CC BY-SA 4.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Coconut_tree_at_Baao.jpg',
+	},
+	{
+		number: '04',
+		name: 'Bugwas Festival',
+		municipality: 'San Juan',
+		when: 'Around August 28',
+		description:
+			'The town fiesta celebrates water and the natural resources that sustain local farming and fishing.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/a/a3/Capilay_Spring_Park_01.jpg',
+		imageAlt: 'Capilay Spring Park in San Juan',
+		imageCredit: 'Lawrence Ruiz · CC BY-SA 4.0',
+		imageSource:
+			'https://commons.wikimedia.org/wiki/File:Capilay_Spring_Park_01.jpg',
+	},
+	{
+		number: '05',
+		name: 'Dilaab Festival',
+		municipality: 'Siquijor',
+		when: 'Around October 4',
+		description:
+			'A town fiesta honoring Saint Francis of Assisi and recalling Siquijor’s “Island of Fire” story.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/8/85/Siquijor_Church.jpg',
+		imageAlt: 'Saint Francis of Assisi Church in Siquijor town',
+		imageCredit: 'SieNash · CC BY-SA 3.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Siquijor_Church.jpg',
+	},
+];

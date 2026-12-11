@@ -1,0 +1,119 @@
+---
+interface Props {
+	landmark: {
+		number: string;
+		category: string;
+		name: string;
+		location: string;
+		description: string;
+		image: string;
+		imageAlt: string;
+		imageCredit: string;
+		imageSource: string;
+	};
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="landmark-card">
+	<div class="landmark-image-wrap">
+		<img
+			class="landmark-image"
+			src={landmark.image}
+			alt={landmark.imageAlt}
+			loading="lazy"
+			decoding="async"
+		/>
+		<span class="landmark-number">{landmark.number}</span>
+	</div>
+	<div class="landmark-content">
+		<p class="landmark-meta">{landmark.category} <span>·</span> {landmark.location}</p>
+		<h3>{landmark.name}</h3>
+		<p class="landmark-description">{landmark.description}</p>
+		<a class="image-credit" href={landmark.imageSource} target="_blank" rel="noreferrer">
+			Photo: {landmark.imageCredit}
+		</a>
+	</div>
+</article>
+
+<style>
+	.landmark-card {
+		min-width: 0;
+		overflow: hidden;
+		background: var(--paper);
+	}
+
+	.landmark-image-wrap {
+		position: relative;
+		overflow: hidden;
+		aspect-ratio: 1.36;
+		background: var(--surface);
+	}
+
+	.landmark-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 350ms ease;
+	}
+
+	.landmark-card:hover .landmark-image {
+		transform: scale(1.035);
+	}
+
+	.landmark-number {
+		position: absolute;
+		right: 0.8rem;
+		bottom: 0.8rem;
+		display: grid;
+		width: 2.15rem;
+		height: 2.15rem;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--badge-surface);
+		color: var(--badge-text);
+		font-size: 0.66rem;
+	}
+
+	.landmark-content {
+		padding: 1.35rem;
+	}
+
+	.landmark-meta {
+		margin: 0 0 0.65rem;
+		color: var(--moss);
+		font-size: 0.62rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.landmark-meta span {
+		padding: 0 0.2rem;
+		color: var(--violet);
+	}
+
+	h3 {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: clamp(1.35rem, 2vw, 1.75rem);
+		font-weight: 400;
+		letter-spacing: -0.025em;
+	}
+
+	.landmark-description {
+		min-height: 4.6rem;
+		margin: 0.7rem 0 0.9rem;
+		color: var(--soft-copy);
+		font-size: 0.78rem;
+		line-height: 1.7;
+	}
+
+	.image-credit {
+		color: var(--quiet-copy);
+		font-size: 0.58rem;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+</style>

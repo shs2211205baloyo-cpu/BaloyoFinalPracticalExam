@@ -1,0 +1,149 @@
+---
+import FestivalCard from '../components/FestivalCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { festivals, landmarks } from '../data/siquijor.js';
+---
+
+<BaseLayout
+	title="Festivals & Traditions — Siquijor Island Guide"
+	description="Discover Siquijor's annual town festivals, local traditions, and respectful visitor tips."
+>
+	<main id="main">
+		<PageHeader
+			eyebrow="Community, food & tradition"
+			title="A calendar shaped by community."
+			description="Siquijor’s municipal celebrations reflect the island’s food, natural resources, faith, and shared stories."
+			image={landmarks[5].image}
+			imageCredit={landmarks[5].imageCredit}
+			imageSource={landmarks[5].imageSource}
+		/>
+		<Section
+			id="festival-list"
+			eyebrow="Annual celebrations"
+			title="Join with curiosity and respect."
+			intro="These recurring festivals are associated with different municipalities. Event programs and dates may change, so confirm locally before you travel."
+			tone="soft"
+		>
+			<p class="photo-note">
+				Photos are illustrative: the Canoan, Saging, and Lubi images show Filipino food, bananas,
+				and coconuts; the Bugwas and Dilaab images show local places. None depict festival-day
+				events.
+			</p>
+			<div class="festival-grid">
+				{festivals.map((festival) => <FestivalCard festival={festival} />)}
+			</div>
+			<p class="source-note">
+				Festival names and observances are summarized from the
+				<a
+					href="https://siquijorprovince.com/about-siquijor/"
+					target="_blank"
+					rel="noreferrer"
+				>
+					Siquijor Provincial Tourism Office
+				</a>.
+			</p>
+		</Section>
+		<Section
+			id="festival-etiquette"
+			eyebrow="Visitor etiquette & travel tips"
+			title="Be a thoughtful guest."
+			intro="A little preparation helps keep festivals welcoming for visitors and meaningful for the people who celebrate them."
+		>
+			<ul class="tip-list">
+				<li>
+					<strong>Ask before taking photos.</strong> Get permission before photographing people,
+					homes, or ceremonies.
+				</li>
+				<li>
+					<strong>Dress with care.</strong> Choose modest clothing when visiting churches or
+					attending religious events.
+				</li>
+				<li>
+					<strong>Plan around crowds.</strong> Parades can affect road access; leave extra time if
+					you have a ferry to catch.
+				</li>
+				<li>
+					<strong>Follow local guidance.</strong> Respect barriers, event marshals, and community
+					requests, especially around sacred or private practices.
+				</li>
+				<li>
+					<strong>Support local hosts.</strong> Buy from local vendors, use refillable water
+					containers where practical, and take your litter with you.
+				</li>
+			</ul>
+			<a class="next-link" href="/landmarks">
+				Explore landmarks <span aria-hidden="true">↗</span>
+			</a>
+		</Section>
+	</main>
+</BaseLayout>
+
+<style>
+	.festival-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.source-note {
+		margin: 1.5rem 0 0;
+		color: var(--muted);
+		font-size: 0.68rem;
+		line-height: 1.6;
+	}
+
+	.photo-note {
+		margin: 0 0 1.1rem;
+		color: var(--muted);
+		font-size: 0.7rem;
+		line-height: 1.6;
+	}
+
+	.source-note a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.tip-list {
+		display: grid;
+		gap: 0;
+		max-width: 54rem;
+		margin: 0 0 2rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tip-list li {
+		padding: 1.1rem 0;
+		border-bottom: 1px solid var(--rule);
+		color: var(--soft-copy);
+		font-size: 0.83rem;
+		line-height: 1.7;
+	}
+
+	.tip-list strong {
+		color: var(--ink);
+	}
+
+	.next-link {
+		display: inline-flex;
+		gap: 1rem;
+		align-items: center;
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--moss);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.next-link span {
+		color: var(--emerald);
+	}
+
+	@media (max-width: 700px) {
+		.festival-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
