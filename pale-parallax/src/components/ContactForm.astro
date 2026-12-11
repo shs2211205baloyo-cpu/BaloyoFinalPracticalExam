@@ -1,0 +1,132 @@
+<form
+	action="/api/contact"
+	method="POST"
+	class="contact-form"
+>
+	<div class="field-grid">
+		<label>
+			<span>Name</span>
+			<input type="text" name="name" autocomplete="name" maxlength="100" required />
+		</label>
+		<label>
+			<span>Email</span>
+			<input type="email" name="email" autocomplete="email" maxlength="254" required />
+		</label>
+	</div>
+	<label>
+		<span>Message</span>
+		<textarea name="message" rows="5" maxlength="2000" required></textarea>
+	</label>
+	<div class="honeypot" aria-hidden="true">
+		<label for="website">Leave this field empty</label>
+		<input
+			id="website"
+			type="text"
+			name="website"
+			tabindex="-1"
+			autocomplete="off"
+		/>
+	</div>
+	<div class="form-footer">
+		<button type="submit">Send Message</button>
+	</div>
+</form>
+
+<style>
+	.contact-form {
+		display: grid;
+		gap: 1.25rem;
+		max-width: 52rem;
+		padding: clamp(1.25rem, 3vw, 2rem);
+		border: 1px solid var(--rule);
+		background: var(--paper);
+	}
+
+	.field-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	label {
+		display: grid;
+		gap: 0.5rem;
+		color: var(--ink);
+		font-size: 0.74rem;
+		font-weight: 600;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		border: 1px solid var(--line);
+		border-radius: 0;
+		padding: 0.8rem 0.9rem;
+		background: var(--surface);
+		color: var(--ink);
+		font: inherit;
+		font-size: 0.82rem;
+	}
+
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: 2px solid var(--emerald);
+		outline-offset: 2px;
+	}
+
+	textarea {
+		min-height: 8rem;
+		resize: vertical;
+	}
+
+	.honeypot {
+		position: absolute;
+		left: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	.form-footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	button {
+		border: 0;
+		padding: 0.85rem 1.2rem;
+		background: var(--forest);
+		color: white;
+		font: inherit;
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	button {
+		cursor: pointer;
+		transition: background 160ms ease, color 160ms ease;
+	}
+
+	button:hover {
+		background: var(--hover-surface);
+		color: var(--hover-text);
+	}
+
+	button:focus-visible {
+		outline: 2px solid var(--emerald);
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 600px) {
+		.field-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.form-footer {
+			align-items: flex-start;
+		}
+	}
+</style>

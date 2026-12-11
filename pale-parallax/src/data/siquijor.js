@@ -120,11 +120,10 @@ export const festivals = [
 		description:
 			'A town celebration that highlights the many ways bananas are used in local food and everyday life.',
 		image:
-			'https://upload.wikimedia.org/wikipedia/commons/5/5d/2014jfBanana_plantations_Philippinesfvf_09.JPG',
-		imageAlt: 'Banana plants and an unripe bunch representing the Saging Festival’s banana theme',
-		imageCredit: 'Judgefloro · CC BY-SA 4.0',
-		imageSource:
-			'https://commons.wikimedia.org/wiki/File:2014jfBanana_plantations_Philippinesfvf_09.JPG',
+			'https://live.staticflickr.com/5112/14182354055_3f71b3b5d6_b.jpg',
+		imageAlt: 'Performers at the 2014 Saging Festival in Lazi, Siquijor',
+		imageCredit: 'K A J O · CC BY 2.0',
+		imageSource: 'https://www.flickr.com/photos/95254030@N04/14182354055',
 	},
 	{
 		number: '03',
@@ -161,9 +160,9 @@ export const festivals = [
 		description:
 			'A town fiesta honoring Saint Francis of Assisi and recalling Siquijor’s “Island of Fire” story.',
 		image:
-			'https://upload.wikimedia.org/wikipedia/commons/8/85/Siquijor_Church.jpg',
-		imageAlt: 'Saint Francis of Assisi Church in Siquijor town',
-		imageCredit: 'SieNash · CC BY-SA 3.0',
-		imageSource: 'https://commons.wikimedia.org/wiki/File:Siquijor_Church.jpg',
+			'https://live.staticflickr.com/5521/10133354353_2e28caedf9_b.jpg',
+		imageAlt: 'Dancers performing at the Dilaab Festival in Siquijor',
+		imageCredit: 'K A J O · CC BY 2.0',
+		imageSource: 'https://www.flickr.com/photos/95254030@N04/10133354353',
 	},
 ];

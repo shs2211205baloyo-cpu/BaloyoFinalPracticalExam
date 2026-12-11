@@ -1,0 +1,399 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { landmarks } from '../data/siquijor.js';
+
+const heroLandmark = landmarks[4];
+---
+
+<BaseLayout
+	title="Plan Your Visit — Siquijor Island Guide"
+	description="Plan ferry travel, local transport, weather checks, and respectful visits around Siquijor."
+>
+	<main id="main">
+		<PageHeader
+			eyebrow="A practical island guide"
+			title="Make time for the island."
+			description="A little planning makes it easier to travel slowly, check local conditions, and enjoy Siquijor with care."
+			image={heroLandmark.image}
+			imageCredit={heroLandmark.imageCredit}
+			imageSource={heroLandmark.imageSource}
+		/>
+
+		<nav class="visit-nav" aria-label="Visit planning sections">
+			<a href="#getting-here"><span>01</span>Getting here <span aria-hidden="true">↓</span></a>
+			<a href="#getting-around"><span>02</span>Getting around <span aria-hidden="true">↓</span></a>
+			<a href="#before-you-go"><span>03</span>Before you go <span aria-hidden="true">↓</span></a>
+			<a href="#travel-with-care"><span>04</span>Travel with care <span aria-hidden="true">↓</span></a>
+			<a href="#contact"><span>05</span>Contact <span aria-hidden="true">↓</span></a>
+		</nav>
+
+		<Section
+			id="getting-here"
+			eyebrow="Start with the crossing"
+			title="Getting to Siquijor."
+			intro="Siquijor is reached by sea. Check your route and sailing directly with the ferry operator before you travel."
+			tone="soft"
+		>
+			<div class="visit-grid">
+				<article class="visit-card">
+					<p class="visit-card-label">01 / Ferry travel</p>
+					<h3>Plan your arrival</h3>
+					<p>
+						The <a href="https://siquijorprovince.com/about-siquijor/" target="_blank" rel="noreferrer">
+							Siquijor Provincial Tourism Office
+						</a> identifies Siquijor Port as the main tourist gateway, with ships and fast craft
+						from Dumaguete. OceanJet’s site lists Siquijor, Larena, and Dumaguete among its
+						destinations.
+					</p>
+					<p>
+						Routes, schedules, and availability can change. Check the latest sailing and ticket
+						information with your operator, and leave a buffer for onward connections.
+					</p>
+					<a class="visit-action" href="https://oceanjet.net/" target="_blank" rel="noreferrer">
+						Check OceanJet routes <span aria-hidden="true">↗</span>
+					</a>
+				</article>
+
+				<article class="visit-card">
+					<p class="visit-card-label">02 / Arrival day</p>
+					<h3>Keep your first day flexible</h3>
+					<p>
+						Confirm which port your booking uses and arrange your onward ride before boarding.
+						For a same-day flight or another ferry, allow extra time in case of delays or rough
+						sea conditions.
+					</p>
+					<p>
+						Save your accommodation address and ferry details offline so you can find them even
+						if mobile data is limited.
+					</p>
+					<a class="text-link" href="https://siquijorprovince.com/" target="_blank" rel="noreferrer">
+						Visit the Provincial Tourism Office <span aria-hidden="true">↗</span>
+					</a>
+				</article>
+			</div>
+		</Section>
+
+		<Section
+			id="getting-around"
+			eyebrow="Move at island pace"
+			title="Getting around."
+			intro="Distances can take longer than they look on a map. Build in time for stops, weather, and road conditions."
+		>
+			<div class="visit-grid">
+				<article class="visit-card">
+					<p class="visit-card-label">Local rides</p>
+					<h3>Arrange transport locally</h3>
+					<p>
+						Ask your accommodation or a local tourism desk about tricycles, hired drivers, and
+						available transport from your port. Agree on the fare, destination, and return plan
+						before setting off.
+					</p>
+				</article>
+				<article class="visit-card">
+					<p class="visit-card-label">If renting a motorbike</p>
+					<h3>Choose safety over speed</h3>
+					<p>
+						Ride only if you are licensed and comfortable with local road conditions. Wear a
+						helmet, check the bike before leaving, and avoid riding after drinking or when tired.
+					</p>
+				</article>
+			</div>
+			<div class="visit-link-row">
+				<a class="text-link" href="/landmarks">
+					Browse the six landmarks <span aria-hidden="true">↗</span>
+				</a>
+				<a class="text-link" href="/festivals">
+					See festivals and traditions <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</Section>
+
+		<Section
+			id="before-you-go"
+			eyebrow="A few useful checks"
+			title="Before you go."
+			intro="Keep plans adaptable: weather and sea conditions may affect travel, and services vary around the island."
+			tone="soft"
+		>
+			<div class="check-grid">
+				<article class="check-card">
+					<span class="check-number" aria-hidden="true">01</span>
+					<div>
+						<h3>Check conditions</h3>
+						<p>
+							Review the latest marine and weather advisories before ferry travel. For official
+							Philippine weather updates, check <a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noreferrer">PAGASA</a>.
+						</p>
+					</div>
+				</article>
+				<article class="check-card">
+					<span class="check-number" aria-hidden="true">02</span>
+					<div>
+						<h3>Bring essentials</h3>
+						<p>
+							Pack sun and rain protection, any personal medication, and some cash for small
+							local purchases. Keep important bookings and addresses accessible offline.
+						</p>
+					</div>
+				</article>
+				<article class="check-card">
+					<span class="check-number" aria-hidden="true">03</span>
+					<div>
+						<h3>Confirm opening and event details</h3>
+						<p>
+							Check locally before making a special trip to a site or festival. Dates,
+							programs, access, and opening hours may change.
+						</p>
+					</div>
+				</article>
+				<article class="check-card">
+					<span class="check-number" aria-hidden="true">04</span>
+					<div>
+						<h3>Leave room in your itinerary</h3>
+						<p>
+							Choose fewer stops each day, plan daylight travel where possible, and allow time
+							to rest and enjoy the communities you visit.
+						</p>
+					</div>
+				</article>
+			</div>
+		</Section>
+
+		<Section
+			id="travel-with-care"
+			eyebrow="Be a thoughtful guest"
+			title="Leave the island better than you found it."
+			intro="Siquijor is home to living communities, sacred places, and delicate coastal and forest environments."
+		>
+			<ul class="care-list">
+				<li>Ask before photographing people, ceremonies, or private property.</li>
+				<li>Dress respectfully at churches and follow local guidance at sacred sites.</li>
+				<li>Take your rubbish with you and do not collect coral, shells, or wildlife.</li>
+				<li>Support local guides, eateries, and makers when you can.</li>
+			</ul>
+			<div class="source-note">
+				<p>Planning links</p>
+				<a href="https://siquijorprovince.com/about-siquijor/" target="_blank" rel="noreferrer">
+					Siquijor Provincial Tourism Office <span aria-hidden="true">↗</span>
+				</a>
+				<a href="https://oceanjet.net/" target="_blank" rel="noreferrer">
+					OceanJet schedules and booking <span aria-hidden="true">↗</span>
+				</a>
+				<a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noreferrer">
+					PAGASA weather advisories <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</Section>
+
+		<Section
+			id="contact"
+			eyebrow="Questions?"
+			title="Get in touch."
+			intro="Send a question or message using the form below. Your message will be delivered by email."
+			tone="soft"
+		>
+			<ContactForm />
+		</Section>
+	</main>
+</BaseLayout>
+
+<style>
+	.visit-nav {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		background: var(--forest);
+		color: white;
+	}
+
+	.visit-nav a {
+		display: flex;
+		min-height: 4.5rem;
+		align-items: center;
+		gap: 0.7rem;
+		padding: 1rem 1.4rem;
+		border-right: 1px solid rgb(255 255 255 / 18%);
+		font-size: 0.75rem;
+		transition: background 160ms ease, color 160ms ease;
+	}
+
+	.visit-nav a:hover {
+		background: var(--hover-surface);
+		color: var(--hover-text);
+	}
+
+	.visit-nav a span:first-child {
+		color: var(--violet-on-dark);
+		font-family: var(--serif);
+	}
+
+	.visit-nav a span:last-child {
+		margin-left: auto;
+	}
+
+	.visit-grid,
+	.check-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.visit-card {
+		display: flex;
+		min-height: 100%;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: clamp(1.4rem, 3vw, 2.2rem);
+		border: 1px solid var(--rule);
+		background: var(--paper);
+	}
+
+	.visit-card-label {
+		margin: 0 0 1.1rem;
+		color: var(--moss);
+		font-size: 0.65rem;
+		font-weight: 600;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0;
+		color: var(--ink);
+		font-family: var(--serif);
+		font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+		font-weight: 400;
+		letter-spacing: -0.02em;
+	}
+
+	.visit-card > p:not(.visit-card-label) {
+		margin: 0.9rem 0 0;
+		color: var(--soft-copy);
+		font-size: 0.82rem;
+		line-height: 1.8;
+	}
+
+	.visit-card > p a,
+	.check-card p a {
+		color: var(--emerald);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.visit-action,
+	.text-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin-top: 1.3rem;
+		padding-bottom: 0.35rem;
+		border-bottom: 1px solid var(--moss);
+		font-size: 0.76rem;
+		font-weight: 600;
+	}
+
+	.visit-action {
+		margin-top: auto;
+		padding-top: 1.2rem;
+		color: var(--emerald);
+	}
+
+	.visit-link-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		margin-top: 1.7rem;
+	}
+
+	.check-card {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: 1rem;
+		padding: 1.5rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.check-number {
+		color: var(--violet);
+		font-family: var(--serif);
+		font-size: 1.2rem;
+	}
+
+	.check-card p {
+		margin: 0.65rem 0 0;
+		color: var(--soft-copy);
+		font-size: 0.8rem;
+		line-height: 1.75;
+	}
+
+	.care-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.8rem 2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.care-list li {
+		padding: 1rem 0;
+		border-bottom: 1px solid var(--rule);
+		color: var(--soft-copy);
+		font-size: 0.82rem;
+		line-height: 1.7;
+	}
+
+	.source-note {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem 1.5rem;
+		align-items: center;
+		margin-top: 2rem;
+		padding-top: 1.2rem;
+		border-top: 1px solid var(--rule);
+		font-size: 0.68rem;
+	}
+
+	.source-note p {
+		width: 100%;
+		margin: 0;
+		color: var(--muted);
+		font-weight: 600;
+	}
+
+	.source-note a {
+		color: var(--emerald);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 760px) {
+		.visit-nav {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.visit-nav a:nth-child(even) {
+			border-right: 0;
+		}
+
+		.visit-grid,
+		.check-grid,
+		.care-list {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.visit-nav a {
+			min-height: 3.8rem;
+			padding: 0.8rem;
+			font-size: 0.68rem;
+		}
+
+		.check-card {
+			padding-inline: 0;
+		}
+	}
+</style>

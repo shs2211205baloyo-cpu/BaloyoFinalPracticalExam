@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Message Sent — Siquijor Island Guide"
+	description="Your message has been sent to the Siquijor Island Guide."
+>
+	<main id="main" class="message-page">
+		<p class="eyebrow">Contact</p>
+		<h1>Thank you!</h1>
+		<p>Your message was sent. We’ll get back to you soon.</p>
+		<a href="/visit">Back to the visitor guide</a>
+	</main>
+</BaseLayout>
+
+<style>
+	.message-page {
+		width: min(100% - 10vw, 42rem);
+		margin-inline: auto;
+		padding-block: clamp(5rem, 12vw, 10rem);
+		text-align: center;
+	}
+
+	.eyebrow {
+		color: var(--moss);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.17em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin: 0.5rem 0 1rem;
+		font-family: var(--serif);
+		font-size: clamp(3rem, 8vw, 5rem);
+		font-weight: 400;
+		letter-spacing: -0.05em;
+	}
+
+	.message-page > p:not(.eyebrow) {
+		color: var(--soft-copy);
+		line-height: 1.7;
+	}
+
+	a {
+		display: inline-block;
+		margin-top: 1.5rem;
+		color: var(--emerald);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>
