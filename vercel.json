@@ -1,5 +1,5 @@
 {
   "installCommand": "npm --prefix pale-parallax install",
   "buildCommand": "npm --prefix pale-parallax run build",
-  "outputDirectory": "pale-parallax/dist"
+  "outputDirectory": "pale-parallax/.vercel/output"
 }
