@@ -1,0 +1,9 @@
+{
+  "name": "baloyofinalexam",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix pale-parallax run dev",
+    "build": "npm --prefix pale-parallax run build",
+    "preview": "npm --prefix pale-parallax run preview"
+  }
+}
