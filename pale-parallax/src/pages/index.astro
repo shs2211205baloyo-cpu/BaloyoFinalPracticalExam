@@ -1,0 +1,620 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { destination, featuredHighlights } from '../data/siquijor.js';
+---
+
+<BaseLayout
+	title={`${destination.name} — Island stories & visitor guide`}
+	description="Find the heritage, folklore, waterfalls, and visitor essentials of Siquijor Island."
+	headerOverlay={true}
+>
+	<main id="main">
+			<section class="hero" aria-labelledby="hero-title">
+				<img
+					class="hero-image"
+					src={destination.heroImage}
+					alt={destination.heroImageAlt}
+					fetchpriority="high"
+				/>
+				<div class="hero-shade"></div>
+				<div class="hero-content">
+					<p class="eyebrow hero-eyebrow"><span></span> {destination.province}</p>
+					<h1 id="hero-title">{destination.name}<span>.</span></h1>
+					<p class="hero-tagline">{destination.tagline}</p>
+					<a class="button button-light" href="#highlights">
+						Explore the island <span aria-hidden="true">↓</span>
+					</a>
+				</div>
+				<a
+					class="image-credit hero-credit"
+					href={destination.heroImageSource}
+					target="_blank"
+					rel="noreferrer"
+				>
+					Photo: {destination.heroImageCredit}
+				</a>
+				<div class="hero-index" aria-hidden="true"><span>01</span> / 06</div>
+			</section>
+
+			<section class="overview section-wrap" aria-labelledby="overview-title">
+				<div class="section-label">
+					<span class="eyebrow">A little island, many stories</span>
+					<span class="label-line" aria-hidden="true"></span>
+				</div>
+				<div class="overview-grid">
+					<h2 id="overview-title">Come for the quiet.<br />Stay for the stories.</h2>
+					<div class="overview-copy">
+						<p>
+							Siquijor moves to its own rhythm. From the coral-stone church at Lazi and the
+							cool shade of old balete trees to quiet coves and waterfalls, nature, faith,
+							and folklore are woven into everyday island life.
+						</p>
+						<p>
+							Meet its heritage with curiosity, and its healing traditions with respect for
+							the local practitioners and communities who keep them alive.
+						</p>
+						<a class="text-link" href="/visit">Get visitor information <span aria-hidden="true">↗</span></a>
+					</div>
+				</div>
+				<div class="overview-notes" aria-label="Guide themes">
+					<div><span>01</span><strong>Island heritage</strong></div>
+					<div><span>02</span><strong>Living folklore</strong></div>
+					<div><span>03</span><strong>Nature &amp; slow travel</strong></div>
+				</div>
+			</section>
+
+			<section class="highlights" id="highlights" aria-labelledby="highlights-title">
+				<div class="section-wrap">
+					<div class="highlights-heading">
+						<div>
+							<p class="eyebrow">A first glimpse</p>
+							<h2 id="highlights-title">The island, in three stops.</h2>
+						</div>
+						<a class="text-link" href="/landmarks">See all landmarks <span aria-hidden="true">↗</span></a>
+					</div>
+					<div class="highlight-grid">
+						{featuredHighlights.map((highlight) => (
+							<article class="highlight-card">
+								<a
+									class="highlight-image-link"
+									href="/landmarks"
+									aria-label={`Explore ${highlight.name}`}
+								>
+									<img
+										class="highlight-image"
+										src={highlight.image}
+										alt={highlight.imageAlt}
+										loading="lazy"
+										decoding="async"
+									/>
+									<span class="card-number">{highlight.number}</span>
+								</a>
+								<div class="card-content">
+									<p class="card-meta">{highlight.category} <span>·</span> {highlight.location}</p>
+									<h3>{highlight.name}</h3>
+									<p class="card-description">{highlight.description}</p>
+									<a class="card-link" href="/landmarks">
+										Discover this place <span aria-hidden="true">↗</span>
+									</a>
+									<a
+										class="image-credit card-credit"
+										href={highlight.imageSource}
+										target="_blank"
+										rel="noreferrer"
+									>
+										Photo: {highlight.imageCredit}
+									</a>
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="explore section-wrap" aria-labelledby="explore-title">
+				<div class="explore-copy">
+					<p class="eyebrow">Take the scenic route</p>
+					<h2 id="explore-title">There’s more to the island than a day trip.</h2>
+				</div>
+				<div class="explore-links">
+					<a href="/landmarks"><span>01</span> Heritage &amp; landmarks <span aria-hidden="true">↗</span></a>
+					<a href="/festivals"><span>02</span> Festivals &amp; traditions <span aria-hidden="true">↗</span></a>
+					<a href="/visit"><span>03</span> Visitor guide <span aria-hidden="true">↗</span></a>
+				</div>
+			</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.hero {
+		position: relative;
+		display: flex;
+		min-height: min(760px, 94vh);
+		align-items: center;
+		overflow: hidden;
+		background: #344a40;
+		color: white;
+	}
+
+	.hero-image,
+	.hero-shade {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.hero-image {
+		object-fit: cover;
+		object-position: center 52%;
+	}
+
+	.hero-shade {
+		background:
+			linear-gradient(90deg, rgb(15 31 29 / 74%) 0%, rgb(18 36 33 / 40%) 48%, rgb(17 33 32 / 10%) 100%),
+			linear-gradient(0deg, rgb(15 31 29 / 35%) 0%, transparent 36%);
+	}
+
+	.hero-content {
+		position: relative;
+		width: min(100% - 11vw, 1240px);
+		margin: 3rem auto 1rem;
+		padding: 5rem 0 4rem;
+	}
+
+	.eyebrow {
+		margin: 0;
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.17em;
+		text-transform: uppercase;
+	}
+
+	.hero-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		color: rgb(255 255 255 / 86%);
+	}
+
+	.hero-eyebrow span {
+		width: 1.6rem;
+		height: 1px;
+		background: #d4a074;
+	}
+
+	.hero h1 {
+		margin: 1.35rem 0 0;
+		font-family: var(--serif);
+		font-size: clamp(5rem, 12vw, 10.5rem);
+		font-weight: 400;
+		letter-spacing: -0.07em;
+		line-height: 0.88;
+	}
+
+	.hero h1 span {
+		color: #d9a276;
+	}
+
+	.hero-tagline {
+		max-width: 32rem;
+		margin: 1.65rem 0 2.1rem;
+		color: rgb(255 255 255 / 90%);
+		font-family: var(--serif);
+		font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+		line-height: 1.4;
+	}
+
+	.button {
+		display: inline-flex;
+		min-height: 3.25rem;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+		padding: 0.85rem 1.15rem;
+		font-size: 0.77rem;
+		font-weight: 600;
+		transition:
+			background 160ms ease,
+			color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.button-light {
+		background: var(--paper);
+		color: var(--forest);
+	}
+
+	.button-light:hover {
+		transform: translateY(-2px);
+		background: white;
+	}
+
+	.hero-credit {
+		position: absolute;
+		right: 5.5vw;
+		bottom: 1.4rem;
+	}
+
+	.image-credit {
+		color: rgb(255 255 255 / 76%);
+		font-size: 0.6rem;
+		letter-spacing: 0.02em;
+		text-decoration: underline;
+		text-decoration-color: rgb(255 255 255 / 40%);
+		text-underline-offset: 3px;
+	}
+
+	.hero-index {
+		position: absolute;
+		bottom: 1.35rem;
+		left: 5.5vw;
+		font-size: 0.65rem;
+		letter-spacing: 0.12em;
+		color: rgb(255 255 255 / 65%);
+	}
+
+	.hero-index span {
+		margin-right: 0.45rem;
+		color: white;
+	}
+
+	.section-wrap {
+		width: min(100% - 11vw, 1240px);
+		margin-inline: auto;
+	}
+
+	.overview {
+		padding-top: clamp(5rem, 10vw, 9.5rem);
+		padding-bottom: clamp(4.5rem, 8vw, 7rem);
+	}
+
+	.section-label {
+		display: flex;
+		align-items: center;
+		gap: 1.2rem;
+		color: var(--moss);
+	}
+
+	.label-line {
+		width: 4.5rem;
+		height: 1px;
+		background: #c3c6b7;
+	}
+
+	.overview-grid {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: clamp(2rem, 8vw, 8rem);
+		align-items: start;
+		margin-top: 2rem;
+	}
+
+	.overview h2,
+	.highlights h2,
+	.explore h2 {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: clamp(2.5rem, 5vw, 4.6rem);
+		font-weight: 400;
+		letter-spacing: -0.045em;
+		line-height: 1.07;
+	}
+
+	.overview-copy {
+		max-width: 34rem;
+		padding-top: 0.2rem;
+	}
+
+	.overview-copy p {
+		margin: 0 0 1.15rem;
+		color: #59645d;
+		font-size: 0.94rem;
+		line-height: 1.8;
+	}
+
+	.text-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.1rem;
+		padding-bottom: 0.45rem;
+		border-bottom: 1px solid #9fa99a;
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.text-link span {
+		color: var(--clay);
+	}
+
+	.overview-copy .text-link {
+		margin-top: 0.45rem;
+	}
+
+	.overview-notes {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+		margin-top: clamp(3rem, 7vw, 6rem);
+		padding-top: 1.2rem;
+		border-top: 1px solid #d5d8ce;
+	}
+
+	.overview-notes div {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		font-size: 0.74rem;
+	}
+
+	.overview-notes span {
+		color: var(--clay);
+		font-family: var(--serif);
+		font-size: 0.9rem;
+	}
+
+	.highlights {
+		padding: clamp(4rem, 8vw, 7rem) 0;
+		background: #e9ece4;
+	}
+
+	.highlights-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.highlights-heading .eyebrow,
+	.explore .eyebrow {
+		margin-bottom: 1.1rem;
+		color: var(--moss);
+	}
+
+	.highlights h2 {
+		font-size: clamp(2.4rem, 4.5vw, 4rem);
+	}
+
+	.highlights-heading > .text-link {
+		margin-bottom: 0.35rem;
+		white-space: nowrap;
+	}
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.highlight-card {
+		min-width: 0;
+		background: var(--paper);
+	}
+
+	.highlight-image-link {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		aspect-ratio: 1.3;
+		background: #bdc9b8;
+	}
+
+	.highlight-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 400ms ease;
+	}
+
+	.highlight-image-link:hover .highlight-image {
+		transform: scale(1.04);
+	}
+
+	.card-number {
+		position: absolute;
+		right: 0.8rem;
+		bottom: 0.8rem;
+		display: grid;
+		width: 2.15rem;
+		height: 2.15rem;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--paper);
+		color: var(--forest);
+		font-size: 0.66rem;
+	}
+
+	.card-content {
+		padding: 1.45rem 1.35rem 1.2rem;
+	}
+
+	.card-meta {
+		margin: 0 0 0.7rem;
+		color: var(--moss);
+		font-size: 0.62rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.card-meta span {
+		padding: 0 0.25rem;
+		color: var(--clay);
+	}
+
+	.highlight-card h3 {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: clamp(1.3rem, 2vw, 1.75rem);
+		font-weight: 400;
+		letter-spacing: -0.025em;
+	}
+
+	.card-description {
+		min-height: 4.5rem;
+		margin: 0.75rem 0 1.1rem;
+		color: #69736b;
+		font-size: 0.78rem;
+		line-height: 1.7;
+	}
+
+	.card-link {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.8rem 0;
+		border-top: 1px solid #d9dcd3;
+		font-size: 0.7rem;
+		font-weight: 600;
+	}
+
+	.card-link span {
+		color: var(--clay);
+	}
+
+	.card-credit {
+		display: inline-block;
+		margin-top: 0.35rem;
+		color: #788078;
+		font-size: 0.56rem;
+		text-decoration-color: #b7bdb5;
+	}
+
+	.explore {
+		display: grid;
+		grid-template-columns: 1fr 0.8fr;
+		gap: clamp(3rem, 8vw, 8rem);
+		align-items: center;
+		padding-top: clamp(5rem, 10vw, 9rem);
+		padding-bottom: clamp(5rem, 10vw, 9rem);
+	}
+
+	.explore h2 {
+		max-width: 35rem;
+		font-size: clamp(2.8rem, 5vw, 4.8rem);
+	}
+
+	.explore-links {
+		border-top: 1px solid #cdd2c8;
+	}
+
+	.explore-links a {
+		display: grid;
+		grid-template-columns: 2.2rem 1fr auto;
+		gap: 0.7rem;
+		align-items: center;
+		padding: 1.2rem 0;
+		border-bottom: 1px solid #cdd2c8;
+		font-family: var(--serif);
+		font-size: 1.15rem;
+		transition: color 160ms ease;
+	}
+
+	.explore-links a:hover {
+		color: var(--moss);
+	}
+
+	.explore-links a span:first-child {
+		color: var(--clay);
+		font-family: var(--sans);
+		font-size: 0.65rem;
+	}
+
+	.explore-links a span:last-child {
+		font-family: var(--sans);
+		font-size: 0.8rem;
+	}
+
+	@media (max-width: 760px) {
+		.hero {
+			min-height: 670px;
+			min-height: min(760px, 92svh);
+		}
+
+		.hero-content,
+		.section-wrap {
+			width: min(100% - 10vw, 1240px);
+		}
+
+		.hero h1 {
+			font-size: clamp(5rem, 19vw, 8rem);
+		}
+
+		.overview-grid,
+		.explore {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.overview-copy {
+			max-width: 42rem;
+		}
+
+		.highlight-grid {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+
+		.highlight-card {
+			display: grid;
+			grid-template-columns: 0.9fr 1.1fr;
+		}
+
+		.highlight-image-link {
+			min-height: 100%;
+			aspect-ratio: auto;
+		}
+
+		.card-content {
+			padding: 1.15rem;
+		}
+
+		.card-description {
+			min-height: 0;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.hero-shade {
+			background:
+				linear-gradient(90deg, rgb(15 31 29 / 70%), rgb(18 36 33 / 22%)),
+				linear-gradient(0deg, rgb(15 31 29 / 40%), transparent 50%);
+		}
+
+		.hero-content {
+			padding-top: 3rem;
+		}
+
+		.hero-credit {
+			right: 5vw;
+			bottom: 1rem;
+			max-width: 58%;
+			text-align: right;
+		}
+
+		.hero-index {
+			bottom: 1rem;
+			left: 5vw;
+		}
+
+		.overview-notes {
+			grid-template-columns: 1fr;
+			gap: 0.9rem;
+		}
+
+		.highlights-heading {
+			align-items: start;
+			flex-direction: column;
+			gap: 1rem;
+		}
+
+		.highlight-card {
+			grid-template-columns: 1fr;
+		}
+
+		.highlight-image-link {
+			aspect-ratio: 1.35;
+		}
+
+	}
+</style>

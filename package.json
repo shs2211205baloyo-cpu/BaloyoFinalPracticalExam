@@ -1,6 +1,9 @@
 {
   "name": "baloyofinalexam",
   "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "npm --prefix pale-parallax run dev",
     "build": "npm --prefix pale-parallax run build",

@@ -1,0 +1,145 @@
+---
+interface Props {
+	overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+---
+
+<header class:list={['site-header', { 'header-overlay': overlay }]}>
+	<a class="wordmark" href="/" aria-label="Siquijor Island Guide home">
+		<span class="wordmark-mark" aria-hidden="true">S</span>
+		<span class="wordmark-copy">
+			<strong>SIQUIJOR</strong>
+			<small>ISLAND FIELD GUIDE</small>
+		</span>
+	</a>
+	<nav class="main-nav" aria-label="Main navigation">
+		<a href="/landmarks">Landmarks</a>
+		<a href="/festivals">Festivals</a>
+		<a href="/visit">Visit</a>
+	</nav>
+</header>
+
+<style>
+	.site-header {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.25rem 5.5vw;
+		background: var(--forest);
+		color: white;
+	}
+
+	.header-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		background: transparent;
+		padding-block: 1.65rem;
+	}
+
+	.wordmark {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.wordmark-mark {
+		display: grid;
+		width: 2.45rem;
+		height: 2.45rem;
+		place-items: center;
+		border: 1px solid rgb(255 255 255 / 65%);
+		border-radius: 50%;
+		font-family: var(--serif);
+		font-size: 1.3rem;
+	}
+
+	.wordmark-copy {
+		display: grid;
+		gap: 0.15rem;
+	}
+
+	.wordmark-copy strong {
+		font-size: 0.78rem;
+		letter-spacing: 0.14em;
+	}
+
+	.wordmark-copy small {
+		font-size: 0.55rem;
+		letter-spacing: 0.18em;
+		opacity: 0.78;
+	}
+
+	.main-nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.8rem, 2vw, 1.8rem);
+	}
+
+	.main-nav a {
+		padding: 0.7rem 0.8rem;
+		border: 1px solid rgb(255 255 255 / 55%);
+		color: rgb(255 255 255 / 88%);
+		font-size: 0.72rem;
+		transition:
+			background 160ms ease,
+			color 160ms ease;
+	}
+
+	.main-nav a:hover {
+		background: white;
+		color: var(--forest);
+	}
+
+	@media (max-width: 760px) {
+		.site-header {
+			padding: 1.1rem 5vw;
+		}
+
+		.header-overlay {
+			padding-block: 1.1rem;
+		}
+
+		.main-nav {
+			gap: 0.7rem;
+		}
+
+		.main-nav a {
+			font-size: 0.64rem;
+			padding: 0.55rem 0.6rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.site-header {
+			gap: 0.45rem;
+		}
+
+		.main-nav {
+			gap: 0.5rem;
+		}
+
+		.main-nav a {
+			font-size: 0.58rem;
+			padding: 0.5rem 0.45rem;
+		}
+
+		.wordmark-mark {
+			width: 2rem;
+			height: 2rem;
+		}
+
+		.wordmark-copy strong {
+			font-size: 0.68rem;
+		}
+
+		.wordmark-copy small {
+			font-size: 0.48rem;
+		}
+	}
+</style>

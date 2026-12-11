@@ -1,0 +1,49 @@
+<footer class="site-footer">
+	<a class="footer-wordmark" href="/">SIQUIJOR<span>.</span></a>
+	<p>A field guide to the island’s heritage, stories, and slow paths.</p>
+	<a href="#main">Back to top ↑</a>
+</footer>
+
+<style>
+	.site-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1.4rem 5.5vw;
+		background: var(--forest);
+		color: rgb(255 255 255 / 77%);
+		font-size: 0.66rem;
+	}
+
+	.footer-wordmark {
+		color: white;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.footer-wordmark span {
+		color: #d9a276;
+	}
+
+	.site-footer p {
+		margin: 0;
+	}
+
+	.site-footer > a:last-child {
+		white-space: nowrap;
+	}
+
+	@media (max-width: 480px) {
+		.site-footer {
+			flex-wrap: wrap;
+			padding: 1.25rem 5vw;
+		}
+
+		.site-footer p {
+			order: 1;
+			width: 100%;
+		}
+	}
+</style>
